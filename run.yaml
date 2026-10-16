@@ -4,16 +4,13 @@
 
 setup_commands:
   - "pip install -r requirements.txt"
-  # - add every other setup step here, in order (env vars, downloads, etc.)
 
 run_commands:
   - "python src/main.py --help"
-  # - the real command(s) that actually run your solution
+  - "python src/main.py init"
+  - "python src/main.py demo"
 
-test_commands: []
-  # optional -- commands that run your own tests/checks, if you have any
+test_commands:
+  - "pytest tests/ -v"
 
-notes: ""
-  # anything we should know before running this (e.g. "needs a GPU",
-  # "takes about 10 minutes", "expects a sample dataset already present
-  # under data/, see docs/ for where to get it")
+notes: "Fully self-contained, local DocuSign-like tool and legal agreements management agent. Implements cryptographic SHA-256 digital signing, tamper detection, autonomous clause risk analysis, redline generation, and grounded obligation search. 100% offline-capable, zero external cloud dependencies or paid API keys required."

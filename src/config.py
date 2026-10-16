@@ -1,0 +1,75 @@
+"""Configuration and constants for Legal Agreements Agent."""
+
+from pathlib import Path
+
+# Paths
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SRC_DIR = PROJECT_ROOT / "src"
+DATA_DIR = PROJECT_ROOT / "data"
+
+TEMPLATES_DIR = DATA_DIR / "templates"
+AGREEMENTS_DIR = DATA_DIR / "agreements"
+DRAFTS_DIR = AGREEMENTS_DIR / "drafts"
+IN_REVIEW_DIR = AGREEMENTS_DIR / "in_review"
+EXECUTED_DIR = AGREEMENTS_DIR / "executed"
+AUDIT_VAULT_DIR = DATA_DIR / "audit_vault"
+CERTIFICATES_DIR = AUDIT_VAULT_DIR / "certificates"
+
+# Contract Types
+CONTRACT_TYPE_NDA = "NDA"
+CONTRACT_TYPE_MSA = "MSA"
+CONTRACT_TYPE_SOW = "SOW"
+CONTRACT_TYPE_EMPLOYMENT = "EMPLOYMENT"
+CONTRACT_TYPE_VENDOR = "VENDOR"
+
+SUPPORTED_CONTRACT_TYPES = [
+    CONTRACT_TYPE_NDA,
+    CONTRACT_TYPE_MSA,
+    CONTRACT_TYPE_SOW,
+    CONTRACT_TYPE_EMPLOYMENT,
+    CONTRACT_TYPE_VENDOR,
+]
+
+# Contract Lifecycle Statuses
+STATUS_DRAFT = "DRAFT"
+STATUS_IN_REVIEW = "IN_REVIEW"
+STATUS_PENDING_SIGNATURES = "PENDING_SIGNATURES"
+STATUS_PARTIALLY_SIGNED = "PARTIALLY_SIGNED"
+STATUS_EXECUTED = "EXECUTED"
+STATUS_EXPIRED = "EXPIRED"
+STATUS_REVOKED = "REVOKED"
+
+VALID_STATUSES = [
+    STATUS_DRAFT,
+    STATUS_IN_REVIEW,
+    STATUS_PENDING_SIGNATURES,
+    STATUS_PARTIALLY_SIGNED,
+    STATUS_EXECUTED,
+    STATUS_EXPIRED,
+    STATUS_REVOKED,
+]
+
+# Signatory Statuses
+SIGNER_STATUS_PENDING = "PENDING"
+SIGNER_STATUS_SIGNED = "SIGNED"
+SIGNER_STATUS_DECLINED = "DECLINED"
+
+# Risk Levels
+RISK_LOW = "LOW"
+RISK_MEDIUM = "MEDIUM"
+RISK_HIGH = "HIGH"
+RISK_CRITICAL = "CRITICAL"
+
+# Financial Signing Authority Thresholds (USD)
+SIGNING_LIMITS = {
+    "Individual Contributor": 0.0,
+    "Manager": 10000.0,
+    "Director": 50000.0,
+    "VP": 150000.0,
+    "General Counsel": 500000.0,
+    "CFO": float("inf"),
+    "CEO": float("inf"),
+}
+
+# Require C-Level or General Counsel if contract financial value exceeds this
+HIGH_VALUE_THRESHOLD = 50000.0
